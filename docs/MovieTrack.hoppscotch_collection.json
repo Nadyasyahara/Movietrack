@@ -1,0 +1,121 @@
+{
+  "v": 2,
+  "name": "MovieTrack API",
+  "folders": [
+    {
+      "v": 2,
+      "name": "Auth",
+      "folders": [],
+      "requests": [
+        {
+          "v": "1",
+          "name": "Register",
+          "method": "POST",
+          "endpoint": "http://localhost:8080/api/v1/auth/register",
+          "headers": [{ "key": "Content-Type", "value": "application/json", "active": true }],
+          "params": [],
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"username\": \"nadya\",\n  \"email\": \"nadya@example.com\",\n  \"password\": \"secret123\"\n}"
+          },
+          "auth": { "authType": "none", "authActive": true }
+        },
+        {
+          "v": "1",
+          "name": "Login",
+          "method": "POST",
+          "endpoint": "http://localhost:8080/api/v1/auth/login",
+          "headers": [{ "key": "Content-Type", "value": "application/json", "active": true }],
+          "params": [],
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"email\": \"nadya@example.com\",\n  \"password\": \"secret123\"\n}"
+          },
+          "auth": { "authType": "none", "authActive": true }
+        },
+        {
+          "v": "1",
+          "name": "Get Profile",
+          "method": "GET",
+          "endpoint": "http://localhost:8080/api/v1/auth/me",
+          "headers": [],
+          "params": [],
+          "body": { "contentType": null, "body": null },
+          "auth": { "authType": "bearer", "token": "<<token>>", "authActive": true }
+        }
+      ]
+    },
+    {
+      "v": 2,
+      "name": "Titles",
+      "folders": [],
+      "requests": [
+        {
+          "v": "1",
+          "name": "List Titles",
+          "method": "GET",
+          "endpoint": "http://localhost:8080/api/v1/titles?page=1&limit=10",
+          "headers": [],
+          "params": [],
+          "body": { "contentType": null, "body": null },
+          "auth": { "authType": "none", "authActive": true }
+        },
+        {
+          "v": "1",
+          "name": "Create Title",
+          "method": "POST",
+          "endpoint": "http://localhost:8080/api/v1/titles",
+          "headers": [{ "key": "Content-Type", "value": "application/json", "active": true }],
+          "params": [],
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"title\": \"Interstellar\",\n  \"type\": \"movie\",\n  \"release_year\": 2014,\n  \"total_episodes\": 1,\n  \"genre_ids\": [1]\n}"
+          },
+          "auth": { "authType": "bearer", "token": "<<token>>", "authActive": true }
+        }
+      ]
+    },
+    {
+      "v": 2,
+      "name": "Watchlist",
+      "folders": [],
+      "requests": [
+        {
+          "v": "1",
+          "name": "Get My Watchlist",
+          "method": "GET",
+          "endpoint": "http://localhost:8080/api/v1/watchlist",
+          "headers": [],
+          "params": [],
+          "body": { "contentType": null, "body": null },
+          "auth": { "authType": "bearer", "token": "<<token>>", "authActive": true }
+        },
+        {
+          "v": "1",
+          "name": "Add to Watchlist",
+          "method": "POST",
+          "endpoint": "http://localhost:8080/api/v1/watchlist",
+          "headers": [{ "key": "Content-Type", "value": "application/json", "active": true }],
+          "params": [],
+          "body": {
+            "contentType": "application/json",
+            "body": "{\n  \"title_id\": 1,\n  \"status\": \"watching\",\n  \"watched_episodes\": 1\n}"
+          },
+          "auth": { "authType": "bearer", "token": "<<token>>", "authActive": true }
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "v": "1",
+      "name": "Health Check",
+      "method": "GET",
+      "endpoint": "http://localhost:8080/health",
+      "headers": [],
+      "params": [],
+      "body": { "contentType": null, "body": null },
+      "auth": { "authType": "none", "authActive": true }
+    }
+  ]
+}

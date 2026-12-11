@@ -1,0 +1,24 @@
+
+# Environment variables
+.env
+.env.*
+
+# Allow example configuration
+!.env.example
+
+# Executable and test files
+*.exe
+*.test
+*.out
+
+# Build directories
+bin/
+dist/
+
+# IDE and editor
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
