@@ -31,12 +31,34 @@ WHERE NOT EXISTS (
       AND t.release_year = sample.release_year
 );
 
+
 -- Insert title-genre relationships
 INSERT IGNORE INTO title_genres (title_id, genre_id)
 SELECT t.id, g.id
 FROM titles t
 JOIN genres g ON
-    (t.title = 'Inception' AND g.name IN ('Action', 'Sci-Fi', 'Thriller')) OR
-    (t.title = 'Breaking Bad' AND g.name IN ('Drama', 'Thriller')) OR
-    (t.title = 'Spirited Away' AND g.name IN ('Animation', 'Drama')) OR
-    (t.title = 'Dark' AND g.name IN ('Sci-Fi', 'Mystery', 'Drama'));
+    (t.title = 'Inception'
+     AND t.type = 'movie'
+     AND t.release_year = 2010
+     AND g.name IN ('Action', 'Sci-Fi', 'Thriller'))
+
+    OR
+
+    (t.title = 'Breaking Bad'
+     AND t.type = 'series'
+     AND t.release_year = 2008
+     AND g.name IN ('Drama', 'Thriller'))
+
+    OR
+
+    (t.title = 'Spirited Away'
+     AND t.type = 'movie'
+     AND t.release_year = 2001
+     AND g.name IN ('Animation', 'Drama'))
+
+    OR
+
+    (t.title = 'Dark'
+     AND t.type = 'series'
+     AND t.release_year = 2017
+     AND g.name IN ('Sci-Fi', 'Mystery', 'Drama'));

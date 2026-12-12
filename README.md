@@ -20,21 +20,32 @@ Backend REST API untuk mengelola katalog film dan series, genre, watchlist priba
 ## Cara Menjalankan di Laragon (MySQL)
 
 ### 1. Jalankan MySQL di Laragon
-Buka **Laragon** dan klik **Start All** (pastikan service **MySQL** aktif di port `3306`).
 
-Anda bisa membuat database langsung di **Terminal Laragon**:
-```sql
+Buka **Laragon**, kemudian klik **Start All** dan pastikan MySQL aktif.
+
+Buka Terminal Laragon, lalu jalankan:
+
+```bash
 mysql -u root
-CREATE DATABASE IF NOT EXISTS movietrack CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE movietrack;
+```
 
+Setelah masuk ke MySQL, jalankan:
+
+```sql
 CREATE DATABASE IF NOT EXISTS movietrack
 CHARACTER SET utf8mb4
 COLLATE utf8mb4_unicode_ci;
 
 USE movietrack;
+```
 
-> **Catatan:** Saat server Go dijalankan (`go run ./cmd/main.go`), aplikasi juga otomatis memastikan database `movietrack` dan 6 tabel kosong sudah tersedia. Jika ingin mengisi data contoh opsional, Anda bisa menjalankan `SOURCE D:/Submission-Nadya/migrations/002_seed_data.sql;`.
+Saat server Go dijalankan (`go run ./cmd/main.go`), aplikasi akan memastikan database dan enam tabel tersedia secara otomatis.
+
+Jika ingin mengisi data contoh opsional, jalankan:
+
+```sql
+SOURCE D:/Submission-Nadya/migrations/002_seed_data.sql;
+```
 
 ### 2. Konfigurasi Environment
 Salin `.env.example` menjadi `.env` (default sudah cocok untuk MySQL Laragon: user `root`, password kosong):
